@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Renovation cost for one specific house | Renovation Intelligence</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231e352f' stroke-width='2'%3E%3Cpath d='M3 10.5L12 3l9 7.5'/%3E%3Cpath d='M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Jost:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=16" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Prototype Forest-Green Header -->
+  <header class="site-head" id="site-head">
+    <div class="container head-inner">
+      <a href="#" class="brand" aria-label="Renovation Intelligence, home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+            <path d="M9.5 21V14h5v7" />
+          </svg>
+        </span>
+        <span class="brand-name">Renovation Intelligence</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+        <a href="#explorer-3d">3D House</a>
+        <a href="#how">How it works</a>
+        <a href="#before-after">Before &amp; After</a>
+        <a href="#packages">Packages</a>
+        <a href="#explore">Room Plan</a>
+        <a href="#what-you-get">Pricing</a>
+      </nav>
+
+      <div class="head-actions">
+        <a href="#faq" class="head-login">FAQ</a>
+        <button type="button" class="btn btn-white btn-sm" data-open-waitlist>Join the waitlist</button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#explorer-3d">3D House</a>
+      <a href="#how">How it works</a>
+      <a href="#before-after">Before &amp; After</a>
+      <a href="#packages">Packages</a>
+      <a href="#explore">Room Plan</a>
+      <a href="#what-you-get">Pricing</a>
+      <button type="button" class="btn btn-forest" data-open-waitlist>Join the waitlist</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section (Prototype Theme & Copy + Live Price Card) -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>
+            See what your home could become.<br />
+            <span class="hero-accent">Know what it could cost.</span>
+          </h1>
+          <p class="hero-lead">
+            Explore renovation possibilities and preliminary cost ranges for free.
+            Get a detailed renovation plan, estimated costs, and recommended materials for just $50.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-forest btn-lg" data-open-waitlist>
+              Join the waitlist
+              <span aria-hidden="true">→</span>
+            </button>
+            <a href="#what-you-get" class="btn btn-outline btn-lg">See what the $50 report includes</a>
+          </div>
+
+          <ul class="glance-list" aria-label="At a glance">
+            <li><span class="glance-dot"></span> Cost ranges are free</li>
+            <li><span class="glance-dot"></span> Any single-family house</li>
+            <li><span class="glance-dot"></span> Unknowns named, never guessed</li>
+          </ul>
+        </div>
+
+        <!-- Right: Sample Price by Goal Card + Quick Jump to 3D -->
+        <div class="hero-right">
+          <div class="hero-preview-card">
+            <div class="hero-preview-top">
+              <div>
+                <span class="kicker">SAMPLE HOUSE · BRICK RANCH, BUILT 1986</span>
+                <h2>40 photos in 9 rooms</h2>
+              </div>
+              <a href="#explorer-3d" class="btn btn-forest btn-sm">Enter 3D House →</a>
+            </div>
+
+            <div class="goal-rows" aria-label="Sample price by goal">
+              <button type="button" class="goal-row" data-jump-tier="essential">
+                <div class="goal-meta">
+                  <strong>Essential</strong>
+                  <span>Fix what must be fixed</span>
+                </div>
+                <div class="goal-bar"><span style="left:4%;width:16%;"></span></div>
+                <div class="goal-price">$7,370 <em>to</em> $12,800</div>
+              </button>
+
+              <button type="button" class="goal-row is-active" data-jump-tier="standard">
+                <div class="goal-meta">
+                  <strong>Standard</strong>
+                  <span>Modernize, keep what is sound</span>
+                </div>
+                <div class="goal-bar"><span style="left:28%;width:32%;"></span></div>
+                <div class="goal-price">$49,000 <em>to</em> $83,100</div>
+              </button>
+
+              <button type="button" class="goal-row" data-jump-tier="premium">
+                <div class="goal-meta">
+                  <strong>Premium</strong>
+                  <span>A higher finish throughout</span>
+                </div>
+                <div class="goal-bar"><span style="left:55%;width:40%;"></span></div>
+                <div class="goal-price">$85,900 <em>to</em> $138,900</div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Width Realistic Walkable 3D House Explorer -->
+    <section class="explorer-section" id="explorer-3d" aria-label="Interactive Walkable 3D House Explorer">
+      <div class="container">
+        <div class="explorer-head">
+          <div>
+            <p class="eyebrow">Interactive 3D House &amp; Walkthrough</p>
+            <h2 class="sec-title">Walk the house. Click any object flag. See its cost.</h2>
+            <p class="sec-sub">Orbit around the home, zoom in closely, or switch to <strong>Walk Inside</strong> mode to walk room-to-room with WASD / Arrow keys.</p>
+          </div>
+
+          <div class="explorer-top-controls">
+            <div class="tier-pills" role="tablist" aria-label="3D Renovation Tier">
+              <button type="button" class="tier-pill" data-tier="essential">Essential</button>
+              <button type="button" class="tier-pill is-active" data-tier="standard">Standard</button>
+              <button type="button" class="tier-pill" data-tier="premium">Premium</button>
+            </div>
+
+            <button type="button" class="ctrl-btn" id="walk-mode-btn" aria-pressed="false">
+              <span class="ctrl-icon">🚶</span>
+              <span id="walk-mode-label">Walk Inside</span>
+            </button>
+
+            <button type="button" class="ctrl-btn" id="roof-toggle-btn" aria-pressed="false">
+              <span>🏠</span>
+              <span id="roof-toggle-label">Open Roof</span>
+            </button>
+
+            <button type="button" class="ctrl-btn" id="day-night-btn" aria-pressed="false">
+              <span id="dn-icon">☀️</span>
+              <span id="dn-label">Day</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="stage-3d" id="stage-3d">
+          <canvas id="house-canvas" aria-label="Realistic 3D House and Interior"></canvas>
+
+          <!-- Projected 3D Object Flags Container -->
+          <div class="flags-layer" id="flags-layer" aria-label="3D Object Cost Flags"></div>
+
+          <!-- Top-Left: Room / Zone Quick-Enter Pills -->
+          <div class="room-pills" role="tablist" aria-label="Enter room in 3D">
+            <button type="button" class="room-pill is-active" data-zone="overview">Exterior</button>
+            <button type="button" class="room-pill" data-zone="kitchen">Kitchen (1F)</button>
+            <button type="button" class="room-pill" data-zone="living">Living (1F)</button>
+            <button type="button" class="room-pill" data-zone="guest">1F Bed &amp; Bath</button>
+            <button type="button" class="room-pill" data-zone="bedroom">Suite (2F)</button>
+            <button type="button" class="room-pill" data-zone="bath">Bath (2F)</button>
+            <button type="button" class="room-pill" data-zone="study">Study Room (2F)</button>
+            <button type="button" class="room-pill" data-zone="basement">Basement</button>
+            <button type="button" class="room-pill" data-zone="garage">Garage &amp; Car</button>
+          </div>
+
+          <!-- Top-Right: Zoom In / Out + Reset Controls -->
+          <div class="zoom-controls" aria-label="Camera Zoom Controls">
+            <button type="button" class="zoom-btn" id="zoom-in-btn" title="Zoom In">+</button>
+            <button type="button" class="zoom-btn" id="zoom-out-btn" title="Zoom Out">−</button>
+            <button type="button" class="zoom-btn zoom-reset" id="zoom-reset-btn" title="Reset View">⟲</button>
+          </div>
+
+          <!-- Walk Mode On-Screen D-Pad, Floor Switcher & Instructions -->
+          <div class="walk-hud" id="walk-hud" hidden>
+            <div class="walk-floors" role="group" aria-label="Switch walkable floor">
+              <button type="button" class="wf-btn" data-walk-floor="basement">B · Basement</button>
+              <button type="button" class="wf-btn is-active" data-walk-floor="first">1F · Main</button>
+              <button type="button" class="wf-btn" data-walk-floor="second">2F · Suite</button>
+            </div>
+            <div class="walk-hud-tip">
+              <strong>Walk Mode</strong> · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / Arrows to walk · Drag to look
+            </div>
+            <div class="walk-dpad" aria-label="Walk controls">
+              <button type="button" class="dpad-btn dpad-up" data-walk="forward" aria-label="Walk forward">▲</button>
+              <button type="button" class="dpad-btn dpad-left" data-walk="left" aria-label="Strafe left">◀</button>
+              <button type="button" class="dpad-btn dpad-down" data-walk="back" aria-label="Walk backward">▼</button>
+              <button type="button" class="dpad-btn dpad-right" data-walk="right" aria-label="Strafe right">▶</button>
+            </div>
+          </div>
+
+          <!-- Bottom-Left: Selected Object / Room Inspector Card -->
+          <aside class="inspector-card" id="inspector-card" aria-live="polite">
+            <div class="inspector-head">
+              <div>
+                <span class="inspector-kicker" id="insp-kicker">EXTERIOR OVERVIEW · STANDARD</span>
+                <h3 id="insp-title">Brick &amp; Siding Ranch · Full Scope</h3>
+              </div>
+              <span class="inspector-badge" id="insp-badge">9 rooms</span>
+            </div>
+            <div class="inspector-price" id="insp-price">$49,000 <span>to</span> $83,100</div>
+            <p class="inspector-desc" id="insp-desc">Click any flagged object in the 3D house to fly inside for a close-up inspection, or switch to Walk Inside mode.</p>
+            <div class="inspector-unknown" id="insp-unknown" hidden></div>
+            <div class="inspector-foot">
+              <button type="button" class="btn btn-forest btn-sm" id="insp-enter-btn">Fly Closer</button>
+              <a href="#explore" class="inspector-link">See on floor plan →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Three steps to your price -->
+    <section class="steps-sec" id="how">
+      <div class="container">
+        <div class="sec-head">
+          <p class="eyebrow">How it works</p>
+          <h2 class="sec-title">Three steps to your price</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-box">
+              <div class="step-mock-photos">
+                <div class="mock-thumb">Kitchen · 11 photos</div>
+                <div class="mock-thumb">Living room · 8 photos</div>
+                <div class="mock-thumb">Exterior · 11 photos</div>
+                <div class="mock-add">+ Add a room</div>
+              </div>
+            </div>
+            <div class="step-foot">
+              <span class="step-num">1</span>
+              <h3>Add your house</h3>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-box">
+              <div class="step-mock-scan">
+                <span class="scan-label">Reading your photos</span>
+                <div class="scan-pill">Shaker cabinets · ~18 ft</div>
+                <div class="scan-pill">Glass tile backsplash</div>
+                <div class="scan-pill is-warn">Under the sink · Needs a close photo</div>
+              </div>
+            </div>
+            <div class="step-foot">
+              <span class="step-num">2</span>
+              <h3>We read your photos</h3>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-box">
+              <div class="step-mock-price">
+                <div class="smp-head">
+                  <strong>Brick ranch, built 1986</strong>
+                  <span>40 photos in 9 rooms</span>
+                </div>
+                <div class="smp-row"><span>Essential</span><strong>$7,370 <em>to</em> $12,800</strong></div>
+                <div class="smp-row is-main"><span>Standard</span><strong>$49,000 <em>to</em> $83,100</strong></div>
+                <div class="smp-row"><span>Premium</span><strong>$85,900 <em>to</em> $138,900</strong></div>
+              </div>
+            </div>
+            <div class="step-foot">
+              <span class="step-num">3</span>
+              <h3>See your price</h3>
+            </div>
+          </article>
+        </div>
+
+        <div class="steps-cta">
+          <a href="#what-you-get" class="btn btn-outline">See a sample report →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: The same room, before and after -->
+    <section class="ba-sec" id="before-after">
+      <div class="container">
+        <div class="ba-top">
+          <div>
+            <p class="eyebrow">See what we see</p>
+            <h2 class="sec-title">The same room, before and after</h2>
+            <p class="sec-sub">Drag the handle across the photo. The list shows the parts of the room and what each goal does with them.</p>
+          </div>
+
+          <div class="ba-tabs-wrap">
+            <div class="tab-group" role="tablist" aria-label="Room">
+              <button type="button" class="tab-btn is-active" data-ba-room="kitchen">Kitchen</button>
+              <button type="button" class="tab-btn" data-ba-room="living">Living room</button>
+              <button type="button" class="tab-btn" data-ba-room="bedroom">Bedrooms</button>
+            </div>
+            <div class="tab-group-row">
+              <span class="tab-label">Show the work for</span>
+              <div class="tab-group" role="tablist" aria-label="Package">
+                <button type="button" class="tab-btn" data-ba-tier="essential">Essential</button>
+                <button type="button" class="tab-btn is-active" data-ba-tier="standard">Standard</button>
+                <button type="button" class="tab-btn" data-ba-tier="premium">Premium</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ba-layout">
+          <div class="ba-list-card">
+            <ul class="ba-list" id="ba-list"></ul>
+            <div class="ba-total">
+              <span>Room total</span>
+              <strong id="ba-total">$8,050 <em>to</em> $13,000</strong>
+            </div>
+          </div>
+
+          <div class="ba-slider-wrap" id="ba-slider-wrap">
+            <div class="ba-layer ba-after">
+              <img id="ba-after-img" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=80" alt="Remodeled room after" />
+              <span class="ba-tag ba-tag-after">After</span>
+            </div>
+            <div class="ba-layer ba-before" id="ba-before-layer" style="clip-path: inset(0 50% 0 0);">
+              <img id="ba-before-img" src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1200&q=80" alt="Original room before" />
+              <span class="ba-tag ba-tag-before">Before</span>
+            </div>
+            <div class="ba-divider" id="ba-divider" style="left: 50%;">
+              <span class="ba-knob" aria-hidden="true">↔</span>
+            </div>
+            <input type="range" min="5" max="95" value="50" id="ba-range" class="ba-range" aria-label="Compare before and after" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: The three renovation packages (with Finish Swatches!) -->
+    <section class="packages-sec" id="packages">
+      <div class="container">
+        <div class="sec-head">
+          <p class="eyebrow">Three goals</p>
+          <h2 class="sec-title">The three renovation packages</h2>
+          <p class="sec-sub">Select a finish in any package to cycle through material options and see how it shifts the range.</p>
+        </div>
+
+        <div class="packages-grid" id="packages-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Every room, priced on the plan + An unknown is never a zero -->
+    <section class="plan-sec" id="explore">
+      <div class="container">
+        <div class="sec-head">
+          <p class="eyebrow">Explore the sample house</p>
+          <h2 class="sec-title">Every room, priced on the plan</h2>
+          <p class="sec-sub">Select a room to see its items and turn any of them off. Darker rooms need more work.</p>
+        </div>
+
+        <div class="plan-layout">
+          <div class="plan-detail-card">
+            <div class="plan-detail-head">
+              <div>
+                <span class="kicker" id="plan-room-meta">11 photos</span>
+                <h3 id="plan-room-title">Kitchen</h3>
+              </div>
+              <div class="plan-room-total" id="plan-room-total">$9,450 <em>to</em> $15,540</div>
+            </div>
+
+            <ul class="plan-item-list" id="plan-item-list"></ul>
+
+            <div class="unknown-box" id="honest">
+              <div class="unknown-head">An unknown is never a zero</div>
+              <p id="plan-unknown-text"></p>
+            </div>
+          </div>
+
+          <div class="plan-board-card">
+            <div class="plan-board-top">
+              <div>
+                <span class="kicker">WHOLE HOUSE</span>
+                <div class="plan-whole-total" id="plan-whole-total">$49,000 <em>to</em> $83,100</div>
+              </div>
+              <div class="tab-group" role="tablist" aria-label="Floor plan goal">
+                <button type="button" class="tab-btn" data-plan-tier="essential">Essential</button>
+                <button type="button" class="tab-btn is-active" data-plan-tier="standard">Standard</button>
+                <button type="button" class="tab-btn" data-plan-tier="premium">Premium</button>
+              </div>
+            </div>
+
+            <div class="floor-grid" role="group" aria-label="Sample house floor plan">
+              <button type="button" class="fg-room fg-kitchen is-selected" data-plan-room="kitchen">
+                <strong>Kitchen</strong>
+                <span>11 photos</span>
+                <em data-fg-cost="kitchen">$9,450 – $15,540</em>
+              </button>
+              <button type="button" class="fg-room fg-living" data-plan-room="living">
+                <strong>Living room</strong>
+                <span>8 photos</span>
+                <em data-fg-cost="living">$6,200 – $10,400</em>
+              </button>
+              <button type="button" class="fg-room fg-bath" data-plan-room="bath">
+                <strong>Primary bath</strong>
+                <span>6 photos</span>
+                <em data-fg-cost="bath">$8,800 – $14,200</em>
+              </button>
+              <button type="button" class="fg-room fg-basement" data-plan-room="basement">
+                <strong>Basement</strong>
+                <span>about 360 sq ft · 4 photos</span>
+                <em data-fg-cost="basement">$11,500 – $19,800</em>
+              </button>
+              <button type="button" class="fg-room fg-exterior" data-plan-room="exterior">
+                <strong>Exterior</strong>
+                <span>11 photos</span>
+                <em data-fg-cost="exterior">$13,050 – $23,160</em>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Free to see. One payment for the detail. -->
+    <section class="get-sec" id="what-you-get">
+      <div class="container">
+        <div class="sec-head centered">
+          <p class="eyebrow">Pricing</p>
+          <h2 class="sec-title">Free to see. One payment for the detail.</h2>
+          <p class="sec-sub">Explore your preliminary range for free. Pay $50 once when you want every line item, local installed rate, and material recommendation.</p>
+        </div>
+
+        <div class="get-grid">
+          <article class="get-card">
+            <span class="kicker">FREE PREVIEW</span>
+            <h3>Preliminary cost range</h3>
+            <div class="get-price">$0</div>
+            <ul>
+              <li>3D &amp; photo-based renovation possibilities</li>
+              <li>Low and High ranges for Essential, Standard &amp; Premium</li>
+              <li>Named unknowns that need closer photos</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-block" data-open-waitlist>Join the waitlist</button>
+          </article>
+
+          <article class="get-card is-featured">
+            <span class="kicker">DETAILED PLAN</span>
+            <h3>Full House Report</h3>
+            <div class="get-price">$50 <span>one-time</span></div>
+            <ul>
+              <li>Every room &amp; line item priced with local installed rates</li>
+              <li>Recommended materials &amp; finish schedule</li>
+              <li>Unknowns separated with a photo checklist</li>
+              <li>Shareable report for contractors or lenders</li>
+            </ul>
+            <button type="button" class="btn btn-forest btn-block" data-open-waitlist>Get the $50 report</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Renovation costs in five areas (all 5 with real house photos!) -->
+    <section class="areas-sec" id="areas">
+      <div class="container">
+        <div class="sec-head">
+          <p class="eyebrow">Areas we cover</p>
+          <h2 class="sec-title">Renovation costs in five areas</h2>
+          <p class="sec-sub">Typical Low and High costs for the work each area’s houses most often need.</p>
+        </div>
+
+        <div class="areas-grid">
+          <article class="area-card area-lead">
+            <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1000&q=80" alt="Clinton Township brick ranch home" />
+            <div class="area-overlay">
+              <div>
+                <h3>Clinton Township</h3>
+                <span>Macomb County · Standard $44k–$76k</span>
+              </div>
+              <span class="area-arrow">→</span>
+            </div>
+          </article>
+
+          <article class="area-card">
+            <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80" alt="Dearborn residential home" />
+            <div class="area-overlay">
+              <div>
+                <h3>Dearborn</h3>
+                <span>Wayne County · Standard $48k–$81k</span>
+              </div>
+              <span class="area-arrow">→</span>
+            </div>
+          </article>
+
+          <article class="area-card">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Livonia family house" />
+            <div class="area-overlay">
+              <div>
+                <h3>Livonia</h3>
+                <span>Wayne County · Standard $46k–$79k</span>
+              </div>
+              <span class="area-arrow">→</span>
+            </div>
+          </article>
+
+          <article class="area-card">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="Sterling Heights home" />
+            <div class="area-overlay">
+              <div>
+                <h3>Sterling Heights</h3>
+                <span>Macomb County · Standard $45k–$77k</span>
+              </div>
+              <span class="area-arrow">→</span>
+            </div>
+          </article>
+
+          <article class="area-card">
+            <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80" alt="Warren single-family house" />
+            <div class="area-overlay">
+              <div>
+                <h3>Warren</h3>
+                <span>Macomb County · Standard $41k–$72k</span>
+              </div>
+              <span class="area-arrow">→</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Questions before you start -->
+    <section class="faq-sec" id="faq">
+      <div class="container faq-grid">
+        <div>
+          <p class="eyebrow">Questions</p>
+          <h2 class="sec-title">Questions before you start</h2>
+          <p class="sec-sub">If something here is not clear, the estimate itself will say so too.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How close is the number?</summary>
+            <p>It is a range. The Low and the High come from local installed rates and real products for each line. Where our evidence is weaker, the range is wider. Lines we could not confirm are listed apart, never hidden inside the total.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is this a contractor’s bid?</summary>
+            <p>No. Every figure is an estimate for planning, not a contractor’s bid or a fixed price. It helps you understand scope and budget before committing to a house or soliciting bids.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What do I need to give you?</summary>
+            <p>Your house address and photos of the rooms or exterior areas you want evaluated. When something like under-sink plumbing or an electrical panel needs a closer look, we tell you exactly what photo to add.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What does it cost me?</summary>
+            <p>Preliminary cost ranges and renovation possibilities are free. A complete house report with itemized local rates and material recommendations is a one-time $50 payment.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What happens to my photos?</summary>
+            <p>Your photos are used only to inspect your home’s condition and generate your renovation plan. They are kept private and never sold.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Band -->
+    <section class="cta-band">
+      <div class="container cta-band-inner">
+        <h2>Know what the house needs before you commit to it.</h2>
+        <div class="hero-cta-row">
+          <button type="button" class="btn btn-white btn-lg" data-open-waitlist>Join the waitlist</button>
+          <a href="#explorer-3d" class="btn btn-outline-light btn-lg">Walk the 3D House</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Prototype Footer -->
+  <footer class="site-foot">
+    <div class="container foot-grid">
+      <div class="foot-brand">
+        <strong>Renovation Intelligence</strong>
+        <p>An estimate for one specific house, with a Low and a High under three goals, and every unknown named.</p>
+        <button type="button" class="btn btn-white btn-sm" data-open-waitlist>Join the waitlist</button>
+      </div>
+      <div>
+        <h4>PRODUCT</h4>
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#what-you-get">Pricing</a></li>
+          <li><a href="#explorer-3d">3D House Explorer</a></li>
+          <li><a href="#explore">Sample report</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>RENOVATION COST BY AREA</h4>
+        <ul>
+          <li><a href="#areas">Clinton Township</a></li>
+          <li><a href="#areas">Dearborn</a></li>
+          <li><a href="#areas">Livonia</a></li>
+          <li><a href="#areas">Sterling Heights</a></li>
+          <li><a href="#areas">Warren</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>LEGAL</h4>
+        <ul>
+          <li><a href="#faq">Terms of use</a></li>
+          <li><a href="#faq">Privacy</a></li>
+          <li><a href="#faq">Estimate disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <p>Every figure is an estimate for planning, not a contractor’s bid or a fixed price. Items we could not confirm are labeled and left out of the total. Sample houses and figures shown on this site are sample data.</p>
+    </div>
+  </footer>
+
+  <!-- Waitlist Modal -->
+  <div class="modal-backdrop" id="waitlist-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">×</button>
+      <p class="eyebrow">Early Access</p>
+      <h3 id="modal-title">Join the Renovation Intelligence waitlist</h3>
+      <p class="modal-sub">Get free preliminary cost ranges for your house and early access to $50 complete reports.</p>
+      <form id="waitlist-form" class="waitlist-form">
+        <label>
+          <span>Email address</span>
+          <input type="email" required placeholder="you@example.com" id="waitlist-email" />
+        </label>
+        <label>
+          <span>Property city or ZIP (optional)</span>
+          <input type="text" placeholder="e.g. Warren, MI 48093" id="waitlist-zip" />
+        </label>
+        <button type="submit" class="btn btn-forest btn-block">Request Early Access</button>
+      </form>
+      <p class="modal-success" id="waitlist-success" hidden>You’re on the list! We’ll notify you as soon as your area opens.</p>
+    </div>
+  </div>
+
+  <script type="module" src="app.js?v=16"></script>
+</body>
+</html>
