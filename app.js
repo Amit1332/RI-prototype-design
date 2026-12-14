@@ -909,6 +909,8 @@ houseGroup.add(playBall);
 // =========================================================
 // C. SCULPTED REALISTIC 3D SUV / CAR IN DRIVEWAY
 // =========================================================
+const autoGlassMat = new THREE.MeshStandardMaterial({ color: 0x162430, metalness: 0.85, roughness: 0.12 });
+
 function buildCar(x, z, rotY = 0, bodyHex = 0x263832) {
   const car = new THREE.Group();
   car.position.set(x, 0.06, z);
@@ -943,11 +945,20 @@ function buildCar(x, z, rotY = 0, bodyHex = 0x263832) {
   body.receiveShadow = true;
   car.add(body);
 
-  // Tinted Windshield & Side Glass
-  addBox(car, 1.62, 0.42, 1.75, mats.glass, 0, 1.15, -0.32, false, false);
-  // Side Mirrors
-  addBox(car, 0.22, 0.12, 0.14, bodyMat, -0.98, 0.92, 0.65);
-  addBox(car, 0.22, 0.12, 0.14, bodyMat, 0.98, 0.92, 0.65);
+  // Proper Exterior Front Windshield, Rear Window & Left/Right Side Windows
+  const frontGlass = addBox(car, 1.54, 0.58, 0.05, autoGlassMat, 0, 1.13, 0.74, false, false);
+  frontGlass.rotation.x = -0.82;
+  const rearGlass = addBox(car, 1.54, 0.58, 0.05, autoGlassMat, 0, 1.15, -1.62, false, false);
+  rearGlass.rotation.x = 0.86;
+  [-0.95, 0.95].forEach(sx => {
+    addBox(car, 0.04, 0.38, 1.45, autoGlassMat, sx, 1.14, -0.45, false, false);
+  });
+
+  // Prominent Side Mirrors (Housing + Mirror Face)
+  [-1.06, 1.06].forEach(mx => {
+    addBox(car, 0.24, 0.14, 0.16, bodyMat, mx, 0.92, 0.65);
+    addBox(car, 0.18, 0.1, 0.03, mats.steel, mx, 0.92, 0.56);
+  });
   // Front Grille & LED Headlights + Rear Lightbar
   addBox(car, 0.95, 0.22, 0.06, mats.trim, 0, 0.52, 2.22);
   addBox(car, 0.42, 0.1, 0.08, mats.headlight, -0.66, 0.68, 2.18);
@@ -1010,6 +1021,100 @@ addBox(firstFloorGroup, 0.9, 3.0, 0.24, mats.batten, 5.25, 1.5, 2.9);
 addBox(firstFloorGroup, 0.24, 3.0, 11.2, mats.stone, -5.2, 1.5, -2.65);
 addBox(firstFloorGroup, 0.24, 3.0, 11.2, mats.batten, 5.55, 1.5, -2.65);
 addBox(firstFloorGroup, 11.0, 3.0, 0.24, mats.batten, 0.18, 1.5, -8.2);
+// 1F Exterior Architectural Windows, River-Stone Wainscoting, Corner Trim & Sconces (Left, Right & Back!)
+// River-stone lower wainscoting on Right & Back walls
+addBox(firstFloorGroup, 0.28, 0.9, 11.2, mats.stone, 5.56, 0.45, -2.65);
+addBox(firstFloorGroup, 11.0, 0.9, 0.28, mats.stone, 0.18, 0.45, -8.22);
+
+// Vertical Corner Trim Boards + Horizontal 1F/2F Belly-Band Trim
+[[-5.24, 2.94], [5.58, 2.94], [-5.24, -8.24], [5.58, -8.24]].forEach(([cx, cz]) => {
+  addBox(firstFloorGroup, 0.18, 3.05, 0.18, mats.trim, cx, 1.52, cz);
+  addBox(secondFloorGroup, 0.18, 2.65, 0.18, mats.trim, cx, 4.42, cz);
+});
+addBox(secondFloorGroup, 0.3, 0.18, 11.3, mats.trim, -5.22, 3.08, -2.65);
+addBox(secondFloorGroup, 0.3, 0.18, 11.3, mats.trim, 5.57, 3.08, -2.65);
+addBox(secondFloorGroup, 11.1, 0.18, 0.3, mats.trim, 0.18, 3.08, -8.22);
+
+// Helper for Framed Exterior Windows with Sills, Mullions & Timber Shutters
+function addExtWindow(parent, x, y, z, w, h, rotY = 0) {
+  const win = new THREE.Group();
+  win.position.set(x, y, z);
+  win.rotation.y = rotY;
+  addBox(win, w + 0.14, h + 0.14, 0.08, mats.trim, 0, 0, 0);
+  addBox(win, w, h, 0.1, mats.lampGlow, 0, 0, 0.01);
+  addBox(win, 0.05, h, 0.12, mats.trim, 0, 0, 0.02); // Center mullion
+  addBox(win, w + 0.22, 0.08, 0.18, mats.counter, 0, -h / 2 - 0.06, 0.04); // Sill
+  // Architectural Timber Shutters flanking each window
+  [-w / 2 - 0.22, w / 2 + 0.22].forEach(sx => {
+    addBox(win, 0.26, h + 0.04, 0.06, mats.soffit, sx, 0, 0.01);
+  });
+  parent.add(win);
+}
+
+// Right Side Exterior Windows (1F Kitchen/Bath + 2F Bath/Study) + Wall Sconces
+[-0.4, -2.6, -6.2].forEach(wz => {
+  addExtWindow(firstFloorGroup, 5.65, 1.65, wz, 1.35, 1.15, Math.PI / 2);
+  addExtWindow(secondFloorGroup, 5.65, 4.45, wz, 1.35, 1.15, Math.PI / 2);
+  addBox(firstFloorGroup, 0.1, 0.22, 0.14, mats.lampGlow, 5.68, 1.65, wz + 0.95);
+});
+
+// Left Side Exterior Windows (1F Guest Bed + 2F Bedroom/Study)
+addExtWindow(firstFloorGroup, -5.3, 1.65, -6.4, 1.5, 1.2, -Math.PI / 2);
+addExtWindow(secondFloorGroup, -5.3, 4.45, -2.4, 1.4, 1.15, -Math.PI / 2);
+addExtWindow(secondFloorGroup, -5.3, 4.45, -6.4, 1.5, 1.15, -Math.PI / 2);
+
+// Back Exterior Windows (1F Guest Bed/Bath + 2F Study Panoramic) + Sconces
+[-3.2, 2.2].forEach(wx => {
+  addExtWindow(firstFloorGroup, wx, 1.65, -8.32, 1.6, 1.2, Math.PI);
+  addBox(firstFloorGroup, 0.14, 0.22, 0.1, mats.lampGlow, wx + 1.1, 1.65, -8.34);
+});
+addExtWindow(secondFloorGroup, -2.2, 4.45, -8.32, 2.2, 1.2, Math.PI);
+addExtWindow(secondFloorGroup, 2.5, 4.45, -8.32, 1.5, 1.2, Math.PI);
+
+// Seamless Roof Gutters & Downspouts along Left & Right Eaves
+addBox(roofGroup, 0.14, 0.12, 13.4, mats.trim, -6.05, 5.45, -2.65);
+addBox(roofGroup, 0.14, 0.12, 13.4, mats.trim, 6.4, 5.45, -2.65);
+addBox(firstFloorGroup, 0.1, 5.4, 0.1, mats.trim, 5.68, 2.7, 2.7);
+addBox(firstFloorGroup, 0.1, 5.4, 0.1, mats.trim, 5.68, 2.7, -8.0);
+
+// Front Entry Architectural Details: Carriage Lanterns, Illuminated House Number Plaque, Window Flower Box & Eave Downlights
+[-2.25, -0.95].forEach(lx => {
+  addBox(firstFloorGroup, 0.14, 0.24, 0.12, mats.trim, lx, 1.8, 3.0);
+  addBox(firstFloorGroup, 0.09, 0.16, 0.08, mats.lampGlow, lx, 1.8, 3.03);
+});
+// Door Handle + Stone Threshold + Illuminated Address Plaque ("1986")
+addBox(firstFloorGroup, 0.04, 0.42, 0.06, mats.steel, -1.25, 1.15, 2.98);
+addBox(firstFloorGroup, 1.4, 0.1, 0.55, mats.stone, -1.6, 0.06, 3.15);
+addBox(firstFloorGroup, 0.48, 0.26, 0.06, mats.trim, -4.8, 2.15, 3.63);
+addBox(firstFloorGroup, 0.38, 0.16, 0.07, mats.lampGlow, -4.8, 2.15, 3.64);
+
+// Front Porch Recessed Eave Downlights, Timber Knee Braces, Window Flower Box & Cedar Louvers
+[-4.2, -2.4, -0.6, 1.4, 3.4, 5.0].forEach(dx => {
+  addCyl(firstFloorGroup, 0.09, 0.09, 0.04, mats.lampGlow, dx, 2.98, 3.75, 10);
+});
+// Architectural Timber Knee Braces on Front Columns
+[-4.8, 0.2, 5.1].forEach(cx => {
+  const br = addBox(firstFloorGroup, 0.14, 0.65, 0.14, mats.soffit, cx, 2.75, 3.05);
+  br.rotation.x = 0.72;
+});
+// Front Window Planter Box with Blooms + Cedar Louver Accent Panel
+addBox(firstFloorGroup, 1.8, 0.24, 0.34, mats.bedFrame, 2.3, 0.68, 3.06);
+[1.6, 2.0, 2.4, 2.8].forEach((fx, fi) => {
+  const bl = new THREE.Mesh(new THREE.DodecahedronGeometry(0.11, 0), [flowerPink, flowerYellow, flowerBlue, flowerWhite][fi]);
+  bl.position.set(fx, 0.86, 3.08);
+  firstFloorGroup.add(bl);
+});
+for (let ly = 0.9; ly <= 2.7; ly += 0.22) {
+  addBox(firstFloorGroup, 0.75, 0.06, 0.06, mats.soffit, 5.25, ly, 3.04);
+}
+
+// 2F Balcony Overhead Timber Pergola Beams + Balcony Wall Sconce
+for (let bx = -4.6; bx <= -0.6; bx += 0.8) {
+  addBox(secondFloorGroup, 0.12, 0.14, 1.6, mats.soffit, bx, 5.45, 3.6);
+}
+addBox(secondFloorGroup, 5.0, 0.16, 0.14, mats.soffit, -2.6, 5.42, 4.35);
+addBox(secondFloorGroup, 0.14, 0.22, 0.1, mats.lampGlow, -4.2, 4.6, 3.04);
+
 // 1F Interior Partition Walls (wide clear 1F Bedroom doorway x: -2.6..-0.95; solid Kitchen/Bath wall x: 0.1..5.55)
 addBox(firstFloorGroup, 2.6, 2.9, 0.16, mats.wallIn, -3.9, 1.45, -4.5);
 addBox(firstFloorGroup, 5.5, 2.9, 0.16, mats.wallIn, 2.85, 1.45, -4.5);
@@ -1365,8 +1470,10 @@ addBox(secondFloorGroup, 2.2, 2.1, 0.45, mats.bedFrame, -4.2, 4.2, -7.85);
 addBox(secondFloorGroup, 0.9, 1.65, 2.5, mats.batten, -5.65, 4.4, 0.2);
 addBox(secondFloorGroup, 0.08, 1.25, 2.1, mats.lampGlow, -6.12, 4.45, 0.2);
 
-// Front 2F Wall: Cedar Framing + Flush Double-Height Atrium Glass
-addBox(secondFloorGroup, 5.2, 2.6, 0.24, mats.batten, -2.7, 4.4, 2.9);
+// Front 2F Wall: Open Balcony Doorway (x: -2.8..-1.0) + Cedar Framing + Atrium Glass
+addBox(secondFloorGroup, 2.5, 2.6, 0.24, mats.batten, -4.05, 4.4, 2.9);
+addBox(secondFloorGroup, 1.8, 0.65, 0.24, mats.batten, -1.9, 5.38, 2.9); // Door header
+addBox(secondFloorGroup, 0.9, 2.6, 0.24, mats.batten, -0.55, 4.4, 2.9);
 addBox(secondFloorGroup, 3.8, 2.4, 0.08, mats.glass, 2.0, 4.35, 2.9, false, false);
 // Warm Cedar Vertical Mullions on Atrium
 [0.15, 1.35, 2.65, 3.85].forEach(mx => {
@@ -1408,6 +1515,50 @@ const soffitR = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.08, 13.2), mats.soff
 soffitR.position.set(3.28, 6.92, -2.65);
 soffitR.rotation.z = -0.44;
 roofGroup.add(soffitR);
+
+// Solid Cedar Gable End Triangles (100% encloses Front & Back 2F Roof Peaks — zero open gaps!)
+const gableMat = new THREE.MeshStandardMaterial({ map: battenTex, color: 0xffffff, roughness: 0.68, side: THREE.DoubleSide });
+const mainGableShape = new THREE.Shape();
+mainGableShape.moveTo(-5.45, 0);
+mainGableShape.lineTo(5.45, 0);
+mainGableShape.lineTo(0, 2.82);
+mainGableShape.closePath();
+const mainGableGeo = new THREE.ShapeGeometry(mainGableShape);
+
+const backGableWall = new THREE.Mesh(mainGableGeo, gableMat);
+backGableWall.position.set(0.18, 5.65, -8.2);
+backGableWall.castShadow = true;
+roofGroup.add(backGableWall);
+
+const frontMainGableWall = new THREE.Mesh(mainGableGeo, gableMat);
+frontMainGableWall.position.set(0.18, 5.65, 2.88);
+frontMainGableWall.castShadow = true;
+roofGroup.add(frontMainGableWall);
+
+// Architectural Timber Gable Truss Beams (King Post + Diagonal Braces on Front & Back Peaks)
+[2.98, -8.3].forEach(gz => {
+  addBox(roofGroup, 0.2, 2.5, 0.16, mats.soffit, 0.18, 6.95, gz); // King post
+  addBox(roofGroup, 4.6, 0.18, 0.16, mats.soffit, 0.18, 5.75, gz); // Tie beam
+  const brL = addBox(roofGroup, 0.14, 1.8, 0.14, mats.soffit, -0.8, 6.5, gz);
+  brL.rotation.z = -0.7;
+  const brR = addBox(roofGroup, 0.14, 1.8, 0.14, mats.soffit, 1.16, 6.5, gz);
+  brR.rotation.z = 0.7;
+});
+
+// Rear Covered Pergola / Deck Extension (z = -8.2..-9.8) + Stone Pilasters + Window Shutters
+addBox(firstFloorGroup, 6.2, 0.14, 2.0, mats.paver, 0.2, 0.08, -9.2, true, true);
+[-2.6, 0.2, 3.0].forEach(px => {
+  addBox(firstFloorGroup, 0.42, 0.7, 0.42, mats.stone, px, 0.35, -9.95);
+  addBox(firstFloorGroup, 0.24, 2.4, 0.24, mats.soffit, px, 1.85, -9.95);
+});
+for (let pz = -9.9; pz <= -8.3; pz += 0.4) {
+  addBox(firstFloorGroup, 6.2, 0.1, 0.12, mats.soffit, 0.2, 3.05, pz);
+}
+// Decorative Stone Pilasters on Side Walls
+[-4.5, -0.8].forEach(pz => {
+  addBox(firstFloorGroup, 0.26, 3.05, 0.48, mats.stone, 5.6, 1.52, pz);
+  addBox(firstFloorGroup, 0.26, 3.05, 0.48, mats.stone, -5.24, 1.52, pz);
+});
 
 // Dramatic Front Cross-Gable Over Double-Height Atrium (Peak at x = 2.0, y = 8.15)
 const frontGableL = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.2, 4.4), mats.roof);
@@ -1505,9 +1656,15 @@ function buildTruck(x, z, rotY = 0, cabHex = 0xb83227) {
   tr.position.set(x, 0.02, z);
   tr.rotation.y = rotY;
   const cabMat = new THREE.MeshStandardMaterial({ color: cabHex, metalness: 0.45, roughness: 0.35 });
-  // Cab + Windshield + Hood
+  // Cab + Front Windshield + Rear Window + Side Windows + Big Truck Side Mirrors
   addBox(tr, 2.0, 1.25, 1.85, cabMat, 0, 1.05, 1.45);
-  addBox(tr, 1.88, 0.55, 0.1, mats.glass, 0, 1.28, 2.38, false, false);
+  addBox(tr, 1.84, 0.58, 0.06, autoGlassMat, 0, 1.3, 2.38, false, false);
+  addBox(tr, 1.6, 0.45, 0.06, autoGlassMat, 0, 1.3, 0.52, false, false);
+  [-1.01, 1.01].forEach(sx => {
+    addBox(tr, 0.04, 0.48, 1.15, autoGlassMat, sx, 1.3, 1.55, false, false);
+    addBox(tr, 0.22, 0.28, 0.16, cabMat, sx * 1.12, 1.22, 2.05);
+    addBox(tr, 0.16, 0.22, 0.03, mats.steel, sx * 1.12, 1.22, 1.96);
+  });
   addBox(tr, 1.96, 0.65, 0.95, cabMat, 0, 0.72, 2.65);
   addBox(tr, 0.42, 0.14, 0.08, mats.headlight, -0.68, 0.68, 3.12);
   addBox(tr, 0.42, 0.14, 0.08, mats.headlight, 0.68, 0.68, 3.12);
@@ -1853,7 +2010,7 @@ const BLOCKERS = {
     { minX: -5.4, maxX: -5.0, minZ: -8.35, maxZ: 3.1 },
     { minX: 5.35, maxX: 5.75, minZ: -8.35, maxZ: 3.1 },
     { minX: -5.3, maxX: 5.7, minZ: -8.4, maxZ: -7.95 },
-    { minX: -5.3, maxX: -3.5, minZ: 2.65, maxZ: 3.15 },
+    { minX: -5.3, maxX: -2.8, minZ: 2.65, maxZ: 3.15 },
     { minX: -1.0, maxX: 5.7, minZ: 2.65, maxZ: 3.15 },
     // 2F Balcony glass rail
     { minX: -5.2, maxX: 0.1, minZ: 4.3, maxZ: 4.7 },
