@@ -1435,9 +1435,26 @@ secondFloorGroup.add(balconyReader);
 addBox(secondFloorGroup, 0.24, 2.6, 11.2, mats.batten, -5.2, 4.4, -2.65);
 addBox(secondFloorGroup, 0.24, 2.6, 11.2, mats.batten, 5.55, 4.4, -2.65);
 addBox(secondFloorGroup, 11.0, 2.6, 0.24, mats.batten, 0.18, 4.4, -8.2);
-// 2F Study Room Partition (widened doorway x: -1.95..0.05 so walking from 2F stairs to 2F Bedroom is wide open!)
+// 2F Study Room Partition (full height touching sloped roof!)
 addBox(secondFloorGroup, 3.25, 2.6, 0.16, mats.wallIn, -3.575, 4.4, -4.6);
 addBox(secondFloorGroup, 5.5, 2.6, 0.16, mats.wallIn, 2.8, 4.4, -4.6);
+const wallExtLShape = new THREE.Shape();
+wallExtLShape.moveTo(-5.2, 5.68);
+wallExtLShape.lineTo(-1.95, 5.68);
+wallExtLShape.lineTo(-1.95, 7.25);
+wallExtLShape.closePath();
+const wallExtL = new THREE.Mesh(new THREE.ExtrudeGeometry(wallExtLShape, { depth: 0.16, bevelEnabled: false }), mats.wallIn);
+wallExtL.position.set(0, 0, -4.68);
+secondFloorGroup.add(wallExtL);
+
+const wallExtRShape = new THREE.Shape();
+wallExtRShape.moveTo(0.05, 5.68);
+wallExtRShape.lineTo(5.55, 5.68);
+wallExtRShape.lineTo(0.05, 8.32);
+wallExtRShape.closePath();
+const wallExtR = new THREE.Mesh(new THREE.ExtrudeGeometry(wallExtRShape, { depth: 0.16, bevelEnabled: false }), mats.wallIn);
+wallExtR.position.set(0, 0, -4.68);
+secondFloorGroup.add(wallExtR);
 
 // 2F STUDY ROOM & HOME OFFICE (Back: x = -5.0..+2.0, z = -8.0..-4.8)
 addBox(secondFloorGroup, 3.2, 0.03, 2.4, mats.rug, -2.2, 3.17, -6.4, false, true);
@@ -1480,8 +1497,8 @@ addBox(secondFloorGroup, 3.8, 2.4, 0.08, mats.glass, 2.0, 4.35, 2.9, false, fals
   addBox(secondFloorGroup, 0.14, 2.6, 0.22, mats.batten, mx, 4.4, 2.9);
 });
 addBox(secondFloorGroup, 1.7, 2.6, 0.24, mats.batten, 4.75, 4.4, 2.9);
-// 2F Center Partition (Bedroom | Bath along right edge of stairwell x = 0.48, leaving stairwell completely clear!)
-addBox(secondFloorGroup, 0.16, 2.6, 3.6, mats.wallIn, 0.48, 4.4, -2.7);
+// 2F Center Partition (Bedroom | Bath — full height y = 3.1..8.3 touching roof ridge!)
+addBox(secondFloorGroup, 0.16, 5.2, 3.6, mats.wallIn, 0.48, 5.7, -2.7);
 
 // 2F Primary Bedroom Suite (shifted -0.45m left for wide hallway to 2F stairs) & 2F Luxury Spa Bath
 buildColorfulBedroom(secondFloorGroup, 3.1, -1.6, mats.duvet, pillowMustard, -0.45);
